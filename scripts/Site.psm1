@@ -59,28 +59,17 @@ function Get-NextVersion {
 }
 
 function Write-LatestPointer {
-    # site/<slug>/index.html: sends the visitor to the latest version folder.
+    # site/<slug>/ serves a copy of the latest version folder, so the address
+    # people share (site/<slug>/) never changes and never redirects.
+    # Version folders v<x.y.z>/ inside it are kept; everything else is replaced.
     param([string]$Root, [object]$Prayer)
-    $v = $Prayer.latest
-    $t = ConvertTo-HtmlText $Prayer.title
-    $html = @"
-<!DOCTYPE html>
-<html lang="fr">
-<head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>$t</title>
-<meta http-equiv="refresh" content="0; url=v$v/">
-<link rel="canonical" href="v$v/">
-<script>location.replace("v$v/" + location.search + location.hash);</script>
-<style>body{font:17px/1.6 Georgia,serif;background:#f4f1f2;color:#221a1d;text-align:center;padding:48px 16px}a{color:#9b1c2c}</style>
-</head>
-<body>
-<p><a href="v$v/">$t</a></p>
-</body>
-</html>
-"@
-    Write-Utf8File (Join-Path $Root "site\$($Prayer.slug)\index.html") $html
+    $dir = Join-Path $Root "site\$($Prayer.slug)"
+    $src = Join-Path $dir "v$($Prayer.latest)"
+    if (-not (Test-Path (Join-Path $src 'index.html'))) { throw "Missing $src\index.html" }
+    Get-ChildItem -LiteralPath $dir -Force |
+        Where-Object { -not ($_.PSIsContainer -and $_.Name -match '^v\d+\.\d+\.\d+$') } |
+        Remove-Item -Recurse -Force -Confirm:$false
+    Copy-Item -Path (Join-Path $src '*') -Destination $dir -Recurse
 }
 
 function Write-SiteIndex {
