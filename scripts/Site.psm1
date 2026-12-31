@@ -59,9 +59,9 @@ function Get-NextVersion {
 }
 
 function Write-LatestPointer {
-    # site/<slug>/ serves a copy of the latest version folder, so the address
-    # people share (site/<slug>/) never changes and never redirects.
-    # Version folders v<x.y.z>/ inside it are kept; everything else is replaced.
+    # site/<slug>/latest/ (the address to share) and site/<slug>/ both serve a
+    # copy of the latest version folder: no redirect, so the address never changes.
+    # Version folders v<x.y.z>/ are kept; everything else is replaced.
     param([string]$Root, [object]$Prayer)
     $dir = Join-Path $Root "site\$($Prayer.slug)"
     $src = Join-Path $dir "v$($Prayer.latest)"
@@ -69,6 +69,9 @@ function Write-LatestPointer {
     Get-ChildItem -LiteralPath $dir -Force |
         Where-Object { -not ($_.PSIsContainer -and $_.Name -match '^v\d+\.\d+\.\d+$') } |
         Remove-Item -Recurse -Force -Confirm:$false
+    $latest = Join-Path $dir 'latest'
+    New-Item -ItemType Directory -Force $latest | Out-Null
+    Copy-Item -Path (Join-Path $src '*') -Destination $latest -Recurse
     Copy-Item -Path (Join-Path $src '*') -Destination $dir -Recurse
 }
 
@@ -86,7 +89,7 @@ function Write-SiteIndex {
             $title = ConvertTo-HtmlText $p.title
             $latest = @($p.versions | Where-Object { $_.version -eq $p.latest })[0]
             [void]$sb.AppendLine('    <li class="card">')
-            [void]$sb.AppendLine("      <h2><a href=`"$slug/`">$title</a></h2>")
+            [void]$sb.AppendLine("      <h2><a href=`"$slug/latest/`">$title</a></h2>")
             if ($p.description) {
                 [void]$sb.AppendLine("      <p class=`"desc`">$(ConvertTo-HtmlText $p.description)</p>")
             }

@@ -85,5 +85,5 @@ Save-AndPush -Root $Root -Message "Publish $Slug v$new" -Tag "$Slug-v$new" -NoPu
 
 $owner = 'kyrie-eleison-777'; $repo = 'defense-prayers'
 Write-Host ""
-Write-Host "Latest:  https://$owner.github.io/$repo/$Slug/"
+Write-Host "Latest:  https://$owner.github.io/$repo/$Slug/latest/   (share this one)"
 Write-Host "Fixed:   https://$owner.github.io/$repo/$Slug/v$new/"

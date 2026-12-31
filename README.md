@@ -24,7 +24,8 @@ GitHub Actions (`.github/workflows/pages.yml`) deploys `site/` to GitHub Pages o
 
 ```
 site/index.html                    home page, rebuilt from prayers.json
-site/<slug>/                       copy of the latest version: the address to share, never changes
+site/<slug>/latest/                copy of the latest version: the address to share, never changes
+site/<slug>/                       same copy, so older shared links keep working
 site/<slug>/v<x.y.z>/index.html    each published version, never overwritten
 prayers.json                       titles, versions and which one is latest
 ```
