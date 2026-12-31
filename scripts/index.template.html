@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Prières de défense</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500&family=Literata:ital,opsz,wght@0,7..72,400;0,7..72,600;1,7..72,400&display=swap">
+<style>
+:root {
+  --bg: #f4f1f2;
+  --surface: #fdfbfb;
+  --ink: #221a1d;
+  --muted: #6c5f64;
+  --accent: #9b1c2c;
+  --gold: #a5803a;
+  --line: #e4dbde;
+  --font-display: "Cormorant Garamond", "Garamond", "Times New Roman", serif;
+  --font-body: "Literata", "Georgia", "Times New Roman", serif;
+  color-scheme: light;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #161113; --surface: #211a1d; --ink: #f1e9eb; --muted: #b3a4aa;
+    --accent: #e0606f; --gold: #d4b06a; --line: #3a2e33; color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --bg: #161113; --surface: #211a1d; --ink: #f1e9eb; --muted: #b3a4aa;
+  --accent: #e0606f; --gold: #d4b06a; --line: #3a2e33; color-scheme: dark;
+}
+* { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; }
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--ink);
+  font: 17px/1.6 var(--font-body);
+  padding: env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left);
+}
+main { max-width: 640px; margin: 0 auto; padding: 24px 16px 48px; display: grid; gap: 28px; }
+a { color: var(--accent); }
+a:focus-visible, summary:focus-visible { outline: 2px solid var(--gold); outline-offset: 2px; border-radius: 4px; }
+.hero { text-align: center; padding-top: 24px; }
+.cross { width: 24px; height: 24px; color: var(--gold); display: block; margin: 0 auto 12px; }
+h1 {
+  font-family: var(--font-display); font-weight: 600; font-size: 38px; line-height: 1.08;
+  text-wrap: balance; margin: 0;
+}
+.sub { font-family: var(--font-display); font-style: italic; font-size: 22px; color: var(--muted); margin: 6px 0 0; }
+.lead { color: var(--muted); font-size: 15px; margin: 12px 0 0; }
+.list { list-style: none; margin: 0; padding: 0; display: grid; gap: 14px; }
+.card { background: var(--surface); border: 1px solid var(--line); border-radius: 14px; padding: 16px 18px; }
+.card h2 { font-family: var(--font-display); font-weight: 600; font-size: 24px; line-height: 1.15; margin: 0; }
+.card h2 a { text-decoration: none; }
+.card h2 a:hover { text-decoration: underline; }
+.card .desc { margin: 6px 0 0; }
+.meta { color: var(--muted); font-size: 14px; margin: 8px 0 0; }
+.meta .v { color: var(--gold); letter-spacing: .04em; }
+details.older { margin-top: 6px; font-size: 14px; color: var(--muted); }
+details.older summary { cursor: pointer; color: var(--accent); }
+details.older ul { margin: 6px 0 0; padding-left: 1.2em; }
+.empty { text-align: center; color: var(--muted); font-style: italic; }
+footer { border-top: 1px solid var(--line); padding-top: 14px; font-size: 14px; color: var(--muted); }
+</style>
+</head>
+<body>
+<main>
+  <header class="hero">
+    <svg class="cross" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 1.5l1.9 8.6 8.6 1.9-8.6 1.9L12 22.5l-1.9-8.6L1.5 12l8.6-1.9z"/></svg>
+    <h1>Prières de défense</h1>
+    <p class="sub">Defense prayers</p>
+  </header>
+
+<!--PRAYERS-->
+
+  <footer>
+    Chaque prière s’ouvre sur sa dernière version. Les versions antérieures restent en ligne à leur propre adresse.
+    · Each prayer opens at its latest version; earlier versions stay online at their own address.
+  </footer>
+</main>
+</body>
+</html>
