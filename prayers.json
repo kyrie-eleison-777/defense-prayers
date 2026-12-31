@@ -1,9 +1,9 @@
 [
     {
         "slug":  "prieres-de-delivrance",
-        "title":  "39 prières de délivrance",
+        "title":  "Prières de délivrance pour les laïcs",
         "description":  "Les prières de délivrance pour les laïcs du recueil du P. Dan Reehil, en français, avec un verset biblique pour chacune.",
-        "latest":  "1.2.0",
+        "latest":  "1.3.0",
         "versions":  [
                          {
                              "version":  "1.1.0",
@@ -11,6 +11,10 @@
                          },
                          {
                              "version":  "1.2.0",
+                             "date":  "2026-12-31"
+                         },
+                         {
+                             "version":  "1.3.0",
                              "date":  "2026-12-31"
                          }
                      ]
