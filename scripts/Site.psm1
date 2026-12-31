@@ -89,7 +89,7 @@ function Write-SiteIndex {
     $template = [System.IO.File]::ReadAllText((Join-Path $Root 'scripts\index.template.html'), $Utf8NoBom)
     $sb = New-Object System.Text.StringBuilder
     if (@($Items).Count -eq 0) {
-        [void]$sb.AppendLine('  <p class="empty">Aucune pri&egrave;re publi&eacute;e pour l&rsquo;instant.</p>')
+        [void]$sb.AppendLine('  <p class="empty">Coming soon.</p>')
     } else {
         [void]$sb.AppendLine('  <ul class="list">')
         foreach ($p in $Items) {
@@ -114,6 +114,7 @@ function Write-SiteIndex {
             [void]$sb.AppendLine('    </li>')
         }
         [void]$sb.AppendLine('  </ul>')
+        [void]$sb.AppendLine('  <footer>Chaque pri&egrave;re s&rsquo;ouvre sur sa derni&egrave;re version. Les versions ant&eacute;rieures restent en ligne &agrave; leur propre adresse. &middot; Each prayer opens at its latest version; earlier versions stay online at their own address.</footer>')
     }
     Write-Utf8File (Join-Path $Root 'site\index.html') ($template.Replace('<!--PRAYERS-->', $sb.ToString().TrimEnd()))
 }
