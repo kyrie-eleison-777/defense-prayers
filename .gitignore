@@ -1,2 +1,4 @@
 # Page sources kept on this computer only; publish.ps1 copies them into site/
 src/
+# Private notes and texts, never published
+private/
